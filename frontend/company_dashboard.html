@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard - AgriProcure B2B</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .header-left h1 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .applications-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+        
+        .application-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .application-card.pending {
+            border-left: 5px solid #ff9800;
+        }
+        
+        .application-card.accepted {
+            border-left: 5px solid #4caf50;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .status-accepted {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-payment-pending {
+            background: #fff9c4;
+            color: #f57f17;
+        }
+        
+        .status-payment-paid {
+            background: #c8e6c9;
+            color: #1b5e20;
+        }
+        
+        .farmer-info {
+            margin: 15px 0;
+        }
+        
+        .farmer-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .farmer-info strong {
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn-accept {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-accept:hover {
+            background: #45a049;
+        }
+        
+        .btn-reject {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #da190b;
+        }
+        
+        .btn-pay {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn-pay:hover {
+            background: #0b7dda;
+        }
+        
+        .btn-logout {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background: #da190b;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .payment-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .price-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .price-input:focus {
+            outline: none;
+            border-color: #2196F3;
+        }
+        
+        .payment-info {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>🌾 Company Dashboard</h1>
+                <p>Welcome, <strong id="companyName">Company</strong></p>
+            </div>
+            <button onclick="logout()" class="btn btn-logout">Logout</button>
+        </div>
+        
+        <div id="message"></div>
+        <div id="loading" class="loading">Loading applications...</div>
+        <div id="applications" class="applications-grid"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = localStorage.getItem('company_token');
+        let razorpayKeyId = '';
+
+        // Check authentication
+        function checkAuth() {
+            if (!authToken) {
+                window.location.href = 'company_login.html';
+                return false;
+            }
+            
+            // Display company name
+            const companyName = localStorage.getItem('company_name') || 'Company';
+            document.getElementById('companyName').textContent = companyName;
+            
+            return true;
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('company_token');
+            localStorage.removeItem('company_id');
+            localStorage.removeItem('company_name');
+            localStorage.removeItem('user_role');
+            window.location.href = 'company_login.html';
+        }
+
+        // Fetch Razorpay configuration
+        async function fetchRazorpayConfig() {
+            const response = await fetch(`${API_BASE}/payments/config`);
+            const data = await response.json();
+            if (data.success) {
+                razorpayKeyId = data.key_id;
+            }
+        }
+
+        // Load applications
+        async function loadApplications() {
+            try {
+                const response = await fetch(`${API_BASE}/company/applications`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayApplications(data.applications);
+                    document.getElementById('loading').style.display = 'none';
+                } else {
+                    if (response.status === 401) {
+                        logout();
+                        return;
+                    }
+                    showError('Failed to load applications: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error loading applications: ' + error.message);
+            }
+        }
+
+        // Display applications
+        function displayApplications(applications) {
+            const container = document.getElementById('applications');
+            
+            if (applications.length === 0) {
+                container.innerHTML = '<p class="loading">No applications found</p>';
+                return;
+            }
+            
+            container.innerHTML = applications.map(app => {
+                const paymentStatus = app.payment_status || 'NOT_STARTED';
+                
+                return `
+                    <div class="application-card ${app.status.toLowerCase()}">
+                        <div class="status-badge status-${app.status.toLowerCase()}">${app.status}</div>
+                        ${paymentStatus !== 'NOT_STARTED' ? `
+                            <div class="status-badge status-payment-${paymentStatus === 'COMPLETED' ? 'paid' : 'pending'}">
+                                💰 ${paymentStatus.replace(/_/g, ' ')}
+                            </div>
+                        ` : ''}
+                        
+                        <div class="farmer-info">
+                            <p><strong>Farmer:</strong> ${app.farmer_name || 'N/A'}</p>
+                            <p><strong>Commodity:</strong> ${app.commodity || 'N/A'}</p>
+                            <p><strong>Quantity Offered:</strong> ${app.quantity_offered || 'N/A'} kg</p>
+                            <p><strong>Harvest Date:</strong> ${app.harvest_date || 'N/A'}</p>
+                            <p><strong>Applied On:</strong> ${new Date(app.created_at || Date.now()).toLocaleDateString()}</p>
+                        </div>
+                        
+                        ${app.status === 'PENDING' ? `
+                            <div>
+                                <button class="btn btn-accept" onclick="acceptApplication('${app.application_id}')">
+                                    ✓ Accept & Pay 30% Advance
+                                </button>
+                                <button class="btn btn-reject" onclick="rejectApplication('${app.application_id}')">
+                                    ✗ Reject
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        ${app.status === 'ACCEPTED' && paymentStatus === 'ADVANCE_PAID' ? `
+                            <div class="payment-section">
+                                <p style="color: green; margin-bottom: 10px;">✅ 30% Advance payment completed!</p>
+                                <p style="color: #666; margin-bottom: 15px;">Work in progress... Complete 70% final payment when work is done.</p>
+                                <button class="btn btn-pay" onclick="initiateFinalPayment('${app.application_id}')">
+                                    💳 Pay Final 70%
+                                </button>
+                                <div class="payment-info">
+                                    <small>ℹ️ Complete final payment after farmer delivers the produce</small>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        ${paymentStatus === 'COMPLETED' ? `
+                            <div class="payment-section">
+                                <p style="color: green; font-weight: bold;">🎉 Transaction Completed!</p>
+                                <p style="color: #666;">Both advance (30%) and final (70%) payments completed</p>
+                            </div>
+                        ` : ''}
+                        
+                        ${paymentStatus === 'ADVANCE_PENDING' ? `
+                            <div class="payment-section">
+                                <p style="color: orange;">⏳ Payment in progress...</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Accept application
+        async function acceptApplication(applicationId) {
+            // Prompt for total contract amount
+            const totalAmount = prompt('Enter the total contract amount (₹):');
+            
+            if (!totalAmount || parseFloat(totalAmount) <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/company/application/${applicationId}/accept`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Application accepted! Initiating 30% advance payment...');
+                    
+                    // Immediately trigger advance payment
+                    setTimeout(() => {
+                        initiateAdvancePayment(applicationId, parseFloat(totalAmount));
+                    }, 1000);
+                } else {
+                    showError('Failed to accept: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            }
+        }
+
+        // Reject application
+        async function rejectApplication(applicationId) {
+            if (!confirm('Are you sure you want to reject this application?')) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/company/application/${applicationId}/reject`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Application rejected');
+                    loadApplications();
+                } else {
+                    showError('Failed to reject: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            }
+        }
+
+        // Initiate advance payment (30%)
+        async function initiateAdvancePayment(applicationId, totalAmount) {
+            try {
+                showSuccess('Creating 30% advance payment order...');
+                
+                // Create payment order
+                const response = await fetch(`${API_BASE}/advance-payments/create-order`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        application_id: applicationId,
+                        total_amount: totalAmount
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Open Razorpay checkout with 30% advance amount
+                    openRazorpayCheckout(data, applicationId, totalAmount);
+                } else {
+                    showError('Payment creation failed: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            }
+        }
+
+        // Initiate final payment (70%)
+        async function initiateFinalPayment(applicationId) {
+            const totalAmount = prompt('Enter the total contract amount (₹) to complete 70% final payment:');
+            
+            if (!totalAmount || parseFloat(totalAmount) <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            if (!confirm(`This will process 70% final payment of ₹${parseFloat(totalAmount) * 0.70}. Continue?`)) {
+                return;
+            }
+            
+            try {
+                showSuccess('Creating 70% final payment order...');
+                
+                const response = await fetch(`${API_BASE}/final-payments/create-order`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        application_id: applicationId,
+                        total_amount: parseFloat(totalAmount)
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Open Razorpay checkout with 70% final amount
+                    openRazorpayCheckoutFinal(data, applicationId, parseFloat(totalAmount));
+                } else {
+                    showError('Payment creation failed: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error: ' + error.message);
+            }
+        }
+
+        // Open Razorpay payment gateway
+
+        function openRazorpayCheckout(orderData, applicationId, totalAmount) {
+            const advanceAmount = orderData.amount;  // 30% amount from backend
+            
+            const options = {
+                key: orderData.key_id,
+                amount: orderData.amount_paise,
+                currency: 'INR',
+                name: 'AgriProcure B2B',
+                description: `30% Advance Payment (Total: ₹${totalAmount})`,
+                order_id: orderData.order_id,
+                handler: function (response) {
+                    verifyPayment(response, applicationId);
+                },
+                prefill: {
+                    name: localStorage.getItem('company_name') || 'Company'
+                },
+                notes: {
+                    application_id: applicationId,
+                    payment_type: 'ADVANCE_30_PERCENT',
+                    total_amount: totalAmount,
+                    advance_amount: advanceAmount
+                },
+                theme: {
+                    color: '#667eea'
+                },
+                modal: {
+                    ondismiss: function() {
+                        console.log('Payment cancelled by user');
+                        showError('Payment cancelled. You can retry payment later.');
+                    }
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        // Verify payment
+        async function verifyPayment(razorpayResponse, applicationId) {
+            try {
+                showSuccess('Verifying payment...');
+                
+                const response = await fetch(`${API_BASE}/advance-payments/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        application_id: applicationId,
+                        order_id: razorpayResponse.razorpay_order_id,
+                        payment_id: razorpayResponse.razorpay_payment_id,
+                        signature: razorpayResponse.razorpay_signature
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('✅ Payment successful! 30% advance has been processed. Farmer will be notified. 70% payment due after work completion.');
+                    loadApplications();
+                } else {
+                    showError('Payment verification failed: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error verifying payment: ' + error.message);
+            }
+        }
+
+        // Open Razorpay checkout for final payment (70%)
+        function openRazorpayCheckoutFinal(orderData, applicationId, totalAmount) {
+            const finalAmount = orderData.amount;  // 70% amount from backend
+            
+            const options = {
+                key: orderData.key_id,
+                amount: orderData.amount_paise,
+                currency: 'INR',
+                name: 'AgriProcure B2B',
+                description: `70% Final Payment (Total: ₹${totalAmount})`,
+                order_id: orderData.order_id,
+                handler: function (response) {
+                    verifyFinalPayment(response, applicationId);
+                },
+                prefill: {
+                    name: localStorage.getItem('company_name') || 'Company'
+                },
+                notes: {
+                    application_id: applicationId,
+                    payment_type: 'FINAL_70_PERCENT',
+                    total_amount: totalAmount,
+                    final_amount: finalAmount
+                },
+                theme: {
+                    color: '#4caf50'
+                },
+                modal: {
+                    ondismiss: function() {
+                        console.log('Final payment cancelled by user');
+                        showError('Final payment cancelled. You can retry later.');
+                    }
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        // Verify final payment
+        async function verifyFinalPayment(razorpayResponse, applicationId) {
+            try {
+                showSuccess('Verifying final payment...');
+                
+                const response = await fetch(`${API_BASE}/final-payments/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        application_id: applicationId,
+                        order_id: razorpayResponse.razorpay_order_id,
+                        payment_id: razorpayResponse.razorpay_payment_id,
+                        signature: razorpayResponse.razorpay_signature
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('🎉 Transaction Completed! 70% final payment processed successfully. All payments completed!');
+                    loadApplications();
+                } else {
+                    showError('Final payment verification failed: ' + data.error);
+                }
+            } catch (error) {
+                showError('Error verifying final payment: ' + error.message);
+            }
+        }
+
+        // Show messages
+        function showError(message) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => msgDiv.innerHTML = '', 5000);
+        }
+
+        function showSuccess(message) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.innerHTML = `<div class="success">${message}</div>`;
+            setTimeout(() => msgDiv.innerHTML = '', 5000);
+        }
+
+        // Initialize
+        async function init() {
+            if (!checkAuth()) return;
+            
+            await fetchRazorpayConfig();
+            await loadApplications();
+        }
+
+        init();
+    </script>
+</body>
+</html>

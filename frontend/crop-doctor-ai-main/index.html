@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgriSense - AI-Powered Crop Health Detection</title>
+    <meta name="description" content="Detect plant diseases instantly with AI. Upload a photo of any leaf and get treatment recommendations, weather insights, and preventive care tips." />
+    <meta name="author" content="AgriSense" />
+    <meta name="keywords" content="crop health, plant disease detection, AI farming, agriculture technology, crop doctor, leaf disease, farm app" />
+    <meta property="og:title" content="AgriSense - AI-Powered Crop Health Detection" />
+    <meta property="og:description" content="Your crops deserve a doctor. Detect diseases, get treatment plans, and protect your harvest with AI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AgriSense" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Google Translate Widget — fixed position, toggled by navbar button -->
+    <div
+      id="google_translate_element"
+      style="display:none; position:fixed; top:64px; right:16px; z-index:9999; background:white; padding:12px; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.15);"
+    ></div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement(
+          { pageLanguage: 'en' },
+          'google_translate_element'
+        );
+      };
+    </script>
+    <script
+      type="text/javascript"
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+  </body>
+</html>

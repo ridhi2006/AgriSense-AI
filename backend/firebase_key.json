@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "agriculture-49de2",
+  "private_key_id": "57506dea6a38a9855e56b1d351039b4425b84367",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQD6qYEa7t7OieDy\nzlPxQCGmmr+QVeyj3a5pGooBNbAccRoVZG/NOhwKC+gUTzFm7XKLLzvILTf/ZIXA\nZW2b7tWEqBmKmFPn5A4V+0unhI5tgd5/mBrGSZ12LEh8ZcM8Yv/j0K+zA4tyH0XQ\nnOZvN+ohtEPMx0iVyzhBaWSYmjxcb1/njxxPj9R67IDfeUTn/1TuoDzygkJrwuWu\nxM8OtDE6MR4tLNm2Ex7mjy3gEX+urCdSN1QP0yN3JG/Ih+RkH8dRQ1xGAx97UunZ\n9YqaHZN0RAHbAdGAYqimMVH8XNORV58quc8pPwPwSZDyeEruoZhwR1JvolybxB3A\n8758ODw3AgMBAAECggEAFGY2DRCSjmF3LptvBmuvMWVXoLH1c7KHTqNrxsRtRCtK\nMaJ+XMfVX1XvubNmNFevojciWNyhOYYfQnSesnmB4+1gQsC5113ebZiJZCUsCCpx\nBpZE241DJMpezczkUiZGZ+5kVh+8OfnkjyEtubBlu/91IxW2yQYEWoJuvuKSdf0r\nJ6g2E/15SaaEI8yiI0hoXdpKuXkn8JQ/lNjrlSWgAGTHWzrLey7QTocvnLRj2P1X\nnHmRYWSCoPQCoxjXiuNxraHYRPPqbcQ9AOmRiWQQui+xZf3sslmmOPOR+R2PbJJt\n7HHd7GaAYQ+0jNSOcTYFWf/3wtQmPSaWGT3jvnQ5TQKBgQD/5iexj/Q5/CyELOng\niILZr75Df0XGq8XJL1mZaGTxuKJ6mIsToEl6PTOjCti5rUKzpWgUj2PsxXRrYEIL\n8mN+yIM7TDhy+HKli79tiedeBOKD2KO9DOsbWxdCc7ifIREmwbzmum+b/slkPZ8m\n9y/IFzfYuDqWY19Nst3OzBMuOwKBgQD6wtICp3AmyezNw4nZ7OM9MfCDpiscs569\nEnZM8x8GxV2YtWI2sM8FAIwWCKbtcSrVPaLtqojLuy9BxKvDe1wdedJln5HTSQei\n+a68d+I0p6/YgGVj/tBkxx2qCDIibstauqS3jruX3enKPF3qTrtL60XF8qPLDcFp\n8kuNIXJeNQKBgQC7flTDAqh8+8laJtZNj3fgK6YKKmxjfmPyXmEVx6l+ejuB+9aa\n0KxFhiYZZc8ZbFsc6SpzNgSO7LW6HtMFkdlYgW21usj5ZBQMO3JMvefpuUaGN+rw\nj1CLwJgwNj2lSkMY1IalvyAbefjxGz1K/X3i6zAd+A3lNnYTpeRiqp+7FQKBgQDS\n5DgVLVZf+OCkKHhuBBEUrURWo9CMQfAVmUpO6wVD/4b44EsqLcbdsRkfisVA2jUo\nw76b3RlRJirXSB0guUW+MG8nMm1E4Z1/jjdLoBNpL0HvdgRPdcUzjFZBYsUvOjji\nJChVi7/vOB3gDKb7YJ2aetLiaG8iXX41qSWrGt8BpQKBgHEQIO1NqmtXv+bt/gOZ\noaTMd2mbYHvmOe1+WDkpDpDIHf0WyiSEBW7OSO+5it8RpS9e7hftGjyvGG3FLD5U\ncTlMAJOjz9gkgVe1hRAKn3k4iEzBWWo6Xm/6yXEeeRNpyMXnOGci6hfLaXYhpHky\n1NcR5ANAfGT9knSz72Krs3N/\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@agriculture-49de2.iam.gserviceaccount.com",
+  "client_id": "102752226512934371589",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40agriculture-49de2.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

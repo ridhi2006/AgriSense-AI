@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration - AgriProcure B2B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #11998e;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #11998e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #11998e;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>🌾 AgriProcure B2B</h1>
+        <p class="subtitle">Farmer Registration</p>
+        
+        <div id="error" class="error"></div>
+        <div id="success" class="success"></div>
+        
+        <form id="registerForm">
+            <!-- Personal Information -->
+            <div class="section-title">Personal Information</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required placeholder="Enter phone number">
+                </div>
+            </div>
+            
+            <div class="form-group full">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+            </div>
+            
+            <!-- Location Information -->
+            <div class="section-title">Location Details</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="village">Village/Town *</label>
+                    <input type="text" id="village" required placeholder="Enter village">
+                </div>
+                
+                <div class="form-group">
+                    <label for="district">District *</label>
+                    <input type="text" id="district" required placeholder="Enter district">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <input type="text" id="state" required placeholder="Enter state">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" required placeholder="Enter pincode" pattern="[0-9]{6}">
+                </div>
+            </div>
+            
+            <!-- Farm Information -->
+            <div class="section-title">Farm Details</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="farm_size">Farm Size (acres) *</label>
+                    <input type="number" id="farm_size" required placeholder="Enter farm size" step="0.01" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience">Experience (years) *</label>
+                    <input type="number" id="experience" required placeholder="Years of farming" min="0">
+                </div>
+            </div>
+            
+            <div class="form-group full">
+                <label for="crops">Crops Grown *</label>
+                <textarea id="crops" required placeholder="Enter crops you grow (e.g., Wheat, Rice, Cotton)"></textarea>
+            </div>
+            
+            <!-- Bank Information (Optional) -->
+            <div class="section-title">Bank Details (Optional)</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bank_name">Bank Name</label>
+                    <input type="text" id="bank_name" placeholder="Enter bank name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="account_number">Account Number</label>
+                    <input type="text" id="account_number" placeholder="Enter account number">
+                </div>
+            </div>
+            
+            <div class="form-group full">
+                <label for="ifsc">IFSC Code</label>
+                <input type="text" id="ifsc" placeholder="Enter IFSC code">
+            </div>
+            
+            <!-- Security -->
+            <div class="section-title">Security</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" required placeholder="Create password" minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" required placeholder="Confirm password" minlength="6">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn" id="registerBtn">Register as Farmer</button>
+        </form>
+        
+        <div class="links">
+            <p>Already have an account? <a href="farmer_login.html">Login Here</a></p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db, createUserWithEmailAndPassword, collection, setDoc, doc } from './firebase-config.js';
+        
+        const API_BASE = 'http://localhost:5000/api';
+        
+        // Check if already logged in
+        if (localStorage.getItem('farmer_token')) {
+            console.log('Already logged in as farmer, redirecting...');
+            alert('Already logged in!');
+            window.location.href = 'farmer_dashboard.html';
+        }
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showError('Passwords do not match!');
+                return;
+            }
+            
+            const email = document.getElementById('email').value;
+            const registerData = {
+                name: document.getElementById('name').value,
+                email: email,
+                password: password,
+                phone: document.getElementById('phone').value,
+                village: document.getElementById('village').value,
+                district: document.getElementById('district').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value,
+                farm_size: parseFloat(document.getElementById('farm_size').value),
+                experience_years: parseInt(document.getElementById('experience').value),
+                crops: document.getElementById('crops').value,
+                bank_name: document.getElementById('bank_name').value || '',
+                bank_account: document.getElementById('account_number').value || '',
+                bank_ifsc: document.getElementById('ifsc').value || '',
+                role: 'FARMER'
+            };
+            
+            const registerBtn = document.getElementById('registerBtn');
+            
+            try {
+                registerBtn.disabled = true;
+                registerBtn.textContent = 'Registering...';
+                hideMessages();
+                
+                console.log('Creating Firebase user...');
+                
+                // Create Firebase Authentication user
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Store farmer data in Firestore
+                await setDoc(doc(db, "farmers", user.uid), {
+                    uid: user.uid,
+                    name: registerData.name,
+                    email: registerData.email,
+                    phone: registerData.phone,
+                    village: registerData.village,
+                    district: registerData.district,
+                    state: registerData.state,
+                    pincode: registerData.pincode,
+                    farm_size: registerData.farm_size,
+                    experience_years: registerData.experience_years,
+                    crops: registerData.crops,
+                    bank_name: registerData.bank_name,
+                    bank_account: registerData.bank_account,
+                    bank_ifsc: registerData.bank_ifsc,
+                    role: 'FARMER',
+                    created_at: new Date().toISOString()
+                });
+                
+                console.log('Farmer data saved to Firebase');
+                
+                // Also register with backend API for compatibility
+                const response = await fetch(`${API_BASE}/farmer/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(registerData)
+                });
+                
+                const data = await response.json();
+                console.log('Backend registration response:', data);
+                
+                // Store in localStorage for quick access
+                localStorage.setItem('farmer_token', data.token || user.accessToken);
+                localStorage.setItem('farmer_id', user.uid);
+                localStorage.setItem('farmer_name', registerData.name);
+                localStorage.setItem('user_role', 'FARMER');
+                localStorage.setItem('user_email', email);
+                
+                console.log('Registration successful! Data saved to Firebase and backend.');
+                
+                showSuccess('Registration successful! Redirecting to dashboard...');
+                
+                setTimeout(() => {
+                    window.location.href = 'farmer_dashboard.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                if (error.code === 'auth/email-already-in-use') {
+                    showError('Email already registered. Please login instead.');
+                } else if (error.code === 'auth/weak-password') {
+                    showError('Password should be at least 6 characters.');
+                } else if (error.code === 'auth/invalid-email') {
+                    showError('Invalid email address.');
+                } else {
+                    showError('Registration error: ' + error.message);
+                }
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Register as Farmer';
+            }
+        });
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        function hideMessages() {
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('success').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

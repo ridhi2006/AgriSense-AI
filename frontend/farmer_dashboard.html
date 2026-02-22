@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - AgriProcure B2B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .header-left h1 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-info {
+            text-align: right;
+        }
+        
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            color: #11998e;
+        }
+        
+        .btn-logout {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-logout:hover {
+            background: #da190b;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #11998e;
+            border-bottom-color: #11998e;
+        }
+        
+        .tab:hover {
+            color: #11998e;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .requirements-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+        
+        .requirement-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: #11998e;
+        }
+        
+        .company-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #11998e;
+            margin-bottom: 10px;
+        }
+        
+        .requirement-details {
+            margin: 15px 0;
+        }
+        
+        .requirement-details p {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .requirement-details strong {
+            color: #333;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-apply {
+            background: #11998e;
+            color: white;
+        }
+        
+        .btn-apply:hover {
+            background: #0d7a6f;
+        }
+        
+        .btn-applied {
+            background: #e0e0e0;
+            color: #666;
+            cursor: not-allowed;
+        }
+        
+        .application-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .status-accepted {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .status-rejected {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>🌾 Farmer Dashboard</h1>
+                <p>Welcome to AgriProcure B2B Platform</p>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-role">Farmer</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('requirements')">Available Requirements</button>
+            <button class="tab" onclick="showTab('applications')">My Applications</button>
+        </div>
+        
+        <div id="requirements-tab" class="tab-content active">
+            <div class="loading" id="requirementsLoading">Loading available requirements...</div>
+            <div class="requirements-grid" id="requirementsGrid"></div>
+        </div>
+        
+        <div id="applications-tab" class="tab-content">
+            <div class="loading" id="applicationsLoading">Loading your applications...</div>
+            <div id="applicationsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = null;
+        let farmerId = null;
+        let farmerName = null;
+        
+        // Check if user is logged in
+        function checkAuth() {
+            authToken = localStorage.getItem('farmer_token');
+            farmerId = localStorage.getItem('farmer_id');
+            farmerName = localStorage.getItem('farmer_name');
+            
+            console.log('Auth check:', { authToken, farmerId, farmerName });
+            
+            if (!authToken || !farmerId) {
+                alert('Please login first!');
+                window.location.href = 'farmer_login.html';
+                return false;
+            }
+            
+            // Update user info in header
+            document.getElementById('userName').textContent = farmerName || 'Farmer';
+            return true;
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('farmer_token');
+                localStorage.removeItem('farmer_id');
+                localStorage.removeItem('farmer_name');
+                localStorage.removeItem('user_role');
+                console.log('Logged out successfully');
+                window.location.href = 'farmer_login.html';
+            }
+        }
+        
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Load data for the active tab
+            if (tabName === 'requirements') {
+                loadRequirements();
+            } else if (tabName === 'applications') {
+                loadApplications();
+            }
+        }
+        
+        async function loadRequirements() {
+            try {
+                console.log('Loading requirements...');
+                const response = await fetch(`${API_BASE}/requirements`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                const data = await response.json();
+                console.log('Requirements response:', data);
+                
+                document.getElementById('requirementsLoading').style.display = 'none';
+                const grid = document.getElementById('requirementsGrid');
+                
+                if (data.success && data.requirements && data.requirements.length > 0) {
+                    grid.innerHTML = data.requirements.map(req => `
+                        <div class="requirement-card">
+                            <div class="company-name">${req.company_name || 'Unknown Company'}</div>
+                            <div class="requirement-details">
+                                <p><strong>Crop:</strong> ${req.crop}</p>
+                                <p><strong>Quantity:</strong> ${req.quantity} ${req.unit || 'quintals'}</p>
+                                <p><strong>Price:</strong> ₹${req.price_per_unit || 'N/A'} per ${req.unit || 'quintal'}</p>
+                                <p><strong>Location:</strong> ${req.location || 'N/A'}</p>
+                                <p><strong>Delivery Date:</strong> ${req.delivery_date || 'N/A'}</p>
+                            </div>
+                            <button class="btn btn-apply" onclick="applyToRequirement('${req.requirement_id}')">
+                                Apply Now
+                            </button>
+                        </div>
+                    `).join('');
+                } else {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Requirements Available</h3>
+                            <p>Check back later for new crop requirements from companies</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading requirements:', error);
+                document.getElementById('requirementsLoading').textContent = 'Error loading requirements: ' + error.message;
+            }
+        }
+        
+        async function loadApplications() {
+            try {
+                console.log('Loading applications...');
+                const response = await fetch(`${API_BASE}/farmer/${farmerId}/applications`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                const data = await response.json();
+                console.log('Applications response:', data);
+                
+                document.getElementById('applicationsLoading').style.display = 'none';
+                const container = document.getElementById('applicationsContainer');
+                
+                if (data.success && data.applications && data.applications.length > 0) {
+                    container.innerHTML = data.applications.map(app => `
+                        <div class="application-card">
+                            <span class="status-badge status-${app.status.toLowerCase()}">${app.status}</span>
+                            <div class="requirement-details">
+                                <p><strong>Company:</strong> ${app.company_name || 'N/A'}</p>
+                                <p><strong>Crop:</strong> ${app.crop || 'N/A'}</p>
+                                <p><strong>Quantity:</strong> ${app.quantity || 'N/A'} ${app.unit || ''}</p>
+                                <p><strong>Applied On:</strong> ${new Date(app.applied_at || Date.now()).toLocaleDateString()}</p>
+                                ${app.status === 'ACCEPTED' ? `<p><strong>✅ Congratulations!</strong> Your application has been accepted</p>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Applications Yet</h3>
+                            <p>Browse available requirements and apply to get started</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                document.getElementById('applicationsLoading').textContent = 'Error loading applications: ' + error.message;
+            }
+        }
+        
+        async function applyToRequirement(requirementId) {
+            if (!confirm('Do you want to apply for this requirement?')) {
+                return;
+            }
+            
+            try {
+                console.log('Applying to requirement:', requirementId);
+                const response = await fetch(`${API_BASE}/applications`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        requirement_id: requirementId,
+                        farmer_id: farmerId,
+                        proposed_quantity: 0 // Can be updated later with a form
+                    })
+                });
+                
+                const data = await response.json();
+                console.log('Application response:', data);
+                
+                if (data.success) {
+                    alert('Application submitted successfully!');
+                    loadRequirements(); // Reload requirements
+                } else {
+                    alert('Failed to submit application: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error submitting application:', error);
+                alert('Error submitting application: ' + error.message);
+            }
+        }
+        
+        // Initialize dashboard
+        if (checkAuth()) {
+            loadRequirements();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AgriProcure B2B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .header-left h1 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-info {
+            text-align: right;
+        }
+        
+        .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            color: #1e3c72;
+        }
+        
+        .btn-logout {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-logout:hover {
+            background: #da190b;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .stat-card.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #1e3c72;
+            border-bottom-color: #1e3c72;
+        }
+        
+        .tab:hover {
+            color: #1e3c72;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #f5f5f5;
+        }
+        
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        td {
+            color: #555;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .badge-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .badge-inactive {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 2px;
+        }
+        
+        .btn-view {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #1976D2;
+        }
+        
+        .btn-approve {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #45a049;
+        }
+        
+        .btn-reject {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <h1>🔐 Admin Dashboard</h1>
+                <p>AgriProcure B2B Platform Management</p>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-name" id="userName">Admin</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Companies</h3>
+                <div class="number" id="totalCompanies">0</div>
+            </div>
+            <div class="stat-card green">
+                <h3>Total Farmers</h3>
+                <div class="number" id="totalFarmers">0</div>
+            </div>
+            <div class="stat-card orange">
+                <h3>Total Requirements</h3>
+                <div class="number" id="totalRequirements">0</div>
+            </div>
+            <div class="stat-card blue">
+                <h3>Total Applications</h3>
+                <div class="number" id="totalApplications">0</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('companies')">Companies</button>
+            <button class="tab" onclick="showTab('farmers')">Farmers</button>
+            <button class="tab" onclick="showTab('requirements')">Requirements</button>
+            <button class="tab" onclick="showTab('applications')">Applications</button>
+        </div>
+        
+        <div id="companies-tab" class="tab-content active">
+            <div class="loading" id="companiesLoading">Loading companies...</div>
+            <div class="table-container" id="companiesContainer"></div>
+        </div>
+        
+        <div id="farmers-tab" class="tab-content">
+            <div class="loading" id="farmersLoading">Loading farmers...</div>
+            <div class="table-container" id="farmersContainer"></div>
+        </div>
+        
+        <div id="requirements-tab" class="tab-content">
+            <div class="loading" id="requirementsLoading">Loading requirements...</div>
+            <div class="table-container" id="requirementsContainer"></div>
+        </div>
+        
+        <div id="applications-tab" class="tab-content">
+            <div class="loading" id="applicationsLoading">Loading applications...</div>
+            <div class="table-container" id="applicationsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let authToken = null;
+        let adminId = null;
+        let adminName = null;
+        
+        // Check if user is logged in as admin
+        function checkAuth() {
+            authToken = localStorage.getItem('admin_token');
+            adminId = localStorage.getItem('admin_id');
+            adminName = localStorage.getItem('admin_name');
+            
+            console.log('Admin auth check:', { authToken, adminId, adminName });
+            
+            if (!authToken || !adminId) {
+                alert('Please login as admin first!');
+                window.location.href = 'admin_login.html';
+                return false;
+            }
+            
+            // Update user info in header
+            if (adminName) {
+                document.getElementById('userName').textContent = adminName;
+            }
+            
+            return true;
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('admin_token');
+                localStorage.removeItem('admin_id');
+                localStorage.removeItem('admin_name');
+                localStorage.removeItem('user_role');
+                console.log('Admin logged out successfully');
+                window.location.href = 'admin_login.html';
+            }
+        }
+        
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Load data for the active tab
+            if (tabName === 'companies') loadCompanies();
+            else if (tabName === 'farmers') loadFarmers();
+            else if (tabName === 'requirements') loadRequirements();
+            else if (tabName === 'applications') loadApplications();
+        }
+        
+        async function loadStats() {
+            try {
+                console.log('Loading dashboard statistics...');
+                
+                // In a real implementation, you'd have a dedicated stats endpoint
+                // For now, we'll fetch individual counts
+                
+                const [companiesRes, farmersRes, requirementsRes, applicationsRes] = await Promise.all([
+                    fetch(`${API_BASE}/admin/companies`, {
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    }),
+                    fetch(`${API_BASE}/admin/farmers`, {
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    }),
+                    fetch(`${API_BASE}/requirements`, {
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    }),
+                    fetch(`${API_BASE}/admin/applications`, {
+                        headers: { 'Authorization': `Bearer ${authToken}` }
+                    })
+                ]);
+                
+                const companies = await companiesRes.json();
+                const farmers = await farmersRes.json();
+                const requirements = await requirementsRes.json();
+                const applications = await applicationsRes.json();
+                
+                document.getElementById('totalCompanies').textContent = 
+                    companies.companies?.length || 0;
+                document.getElementById('totalFarmers').textContent = 
+                    farmers.farmers?.length || 0;
+                document.getElementById('totalRequirements').textContent = 
+                    requirements.requirements?.length || 0;
+                document.getElementById('totalApplications').textContent = 
+                    applications.applications?.length || 0;
+                    
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        async function loadCompanies() {
+            try {
+                console.log('Loading companies...');
+                const response = await fetch(`${API_BASE}/admin/companies`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                const data = await response.json();
+                console.log('Companies response:', data);
+                
+                document.getElementById('companiesLoading').style.display = 'none';
+                const container = document.getElementById('companiesContainer');
+                
+                if (data.success && data.companies && data.companies.length > 0) {
+                    container.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>GST Number</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.companies.map(company => `
+                                    <tr>
+                                        <td>${company.company_name || 'N/A'}</td>
+                                        <td>${company.email || 'N/A'}</td>
+                                        <td>${company.phone || 'N/A'}</td>
+                                        <td>${company.gst_number || 'N/A'}</td>
+                                        <td>${company.city || 'N/A'}, ${company.state || 'N/A'}</td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Companies Registered</h3>
+                            <p>No companies have registered on the platform yet</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading companies:', error);
+                document.getElementById('companiesLoading').textContent = 'Error loading companies: ' + error.message;
+            }
+        }
+        
+        async function loadFarmers() {
+            try {
+                console.log('Loading farmers...');
+                const response = await fetch(`${API_BASE}/admin/farmers`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                const data = await response.json();
+                console.log('Farmers response:', data);
+                
+                document.getElementById('farmersLoading').style.display = 'none';
+                const container = document.getElementById('farmersContainer');
+                
+                if (data.success && data.farmers && data.farmers.length > 0) {
+                    container.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Farmer Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Location</th>
+                                    <th>Farm Size</th>
+                                    <th>Crops</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.farmers.map(farmer => `
+                                    <tr>
+                                        <td>${farmer.name || 'N/A'}</td>
+                                        <td>${farmer.email || 'N/A'}</td>
+                                        <td>${farmer.phone || 'N/A'}</td>
+                                        <td>${farmer.village || 'N/A'}, ${farmer.district || 'N/A'}</td>
+                                        <td>${farmer.farm_size || 'N/A'} acres</td>
+                                        <td>${farmer.crops || 'N/A'}</td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Farmers Registered</h3>
+                            <p>No farmers have registered on the platform yet</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading farmers:', error);
+                document.getElementById('farmersLoading').textContent = 'Error loading farmers: ' + error.message;
+            }
+        }
+        
+        async function loadRequirements() {
+            try {
+                console.log('Loading requirements...');
+                const response = await fetch(`${API_BASE}/requirements`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                const data = await response.json();
+                console.log('Requirements response:', data);
+                
+                document.getElementById('requirementsLoading').style.display = 'none';
+                const container = document.getElementById('requirementsContainer');
+                
+                if (data.success && data.requirements && data.requirements.length > 0) {
+                    container.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Crop</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Location</th>
+                                    <th>Delivery Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.requirements.map(req => `
+                                    <tr>
+                                        <td>${req.company_name || 'N/A'}</td>
+                                        <td>${req.crop || 'N/A'}</td>
+                                        <td>${req.quantity || 'N/A'} ${req.unit || ''}</td>
+                                        <td>₹${req.price_per_unit || 'N/A'}</td>
+                                        <td>${req.location || 'N/A'}</td>
+                                        <td>${req.delivery_date || 'N/A'}</td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Requirements Posted</h3>
+                            <p>No crop requirements have been posted yet</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading requirements:', error);
+                document.getElementById('requirementsLoading').textContent = 'Error loading requirements: ' + error.message;
+            }
+        }
+        
+        async function loadApplications() {
+            try {
+                console.log('Loading applications...');
+                const response = await fetch(`${API_BASE}/admin/applications`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                const data = await response.json();
+                console.log('Applications response:', data);
+                
+                document.getElementById('applicationsLoading').style.display = 'none';
+                const container = document.getElementById('applicationsContainer');
+                
+                if (data.success && data.applications && data.applications.length > 0) {
+                    container.innerHTML = `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Farmer</th>
+                                    <th>Company</th>
+                                    <th>Crop</th>
+                                    <th>Quantity</th>
+                                    <th>Applied Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.applications.map(app => `
+                                    <tr>
+                                        <td>${app.farmer_name || 'N/A'}</td>
+                                        <td>${app.company_name || 'N/A'}</td>
+                                        <td>${app.crop || 'N/A'}</td>
+                                        <td>${app.quantity || 'N/A'} ${app.unit || ''}</td>
+                                        <td>${new Date(app.applied_at || Date.now()).toLocaleDateString()}</td>
+                                        <td><span class="badge badge-${app.status === 'PENDING' ? 'pending' : app.status === 'ACCEPTED' ? 'active' : 'inactive'}">${app.status || 'N/A'}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No Applications Submitted</h3>
+                            <p>No applications have been submitted yet</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                document.getElementById('applicationsLoading').textContent = 'Error loading applications: ' + error.message;
+            }
+        }
+        
+        // Initialize dashboard
+        if (checkAuth()) {
+            loadStats();
+            loadCompanies();
+        }
+    </script>
+</body>
+</html>

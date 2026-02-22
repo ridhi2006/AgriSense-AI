@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration - AgriProcure B2B</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .register-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>🌾 Company Registration</h1>
+        <p class="subtitle">Register your company for AgriProcure B2B Platform</p>
+        
+        <div id="error" class="error"></div>
+        <div id="success" class="success"></div>
+        
+        <form id="registerForm">
+            <div class="section-title">Company Information</div>
+            
+            <div class="form-group">
+                <label for="name">Company Name *</label>
+                <input type="text" id="name" required placeholder="Enter company name">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="gst_number">GST Number *</label>
+                    <input type="text" id="gst_number" required placeholder="15-digit GST" maxlength="15">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pan_number">PAN Number *</label>
+                    <input type="text" id="pan_number" required placeholder="10-digit PAN" maxlength="10">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact_person">Contact Person *</label>
+                <input type="text" id="contact_person" required placeholder="Contact person name">
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location *</label>
+                <input type="text" id="location" required placeholder="City, State">
+            </div>
+            
+            <div class="section-title">Contact Details</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required placeholder="company@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone *</label>
+                    <input type="tel" id="phone" required placeholder="10-digit number" maxlength="10">
+                </div>
+            </div>
+            
+            <div class="section-title">Bank Details</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="bank_account">Bank Account *</label>
+                    <input type="text" id="bank_account" required placeholder="Account number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ifsc_code">IFSC Code *</label>
+                    <input type="text" id="ifsc_code" required placeholder="11-digit IFSC" maxlength="11">
+                </div>
+            </div>
+            
+            <div class="section-title">Security</div>
+            
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" required placeholder="Minimum 6 characters">
+            </div>
+            
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" id="confirm_password" required placeholder="Re-enter password">
+            </div>
+            
+            <button type="submit" class="btn" id="registerBtn">Register Company</button>
+        </form>
+        
+        <div class="links">
+            <p>Already have an account? <a href="company_login.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db, createUserWithEmailAndPassword, collection, setDoc, doc } from './firebase-config.js';
+        
+        const API_BASE = 'http://localhost:5000/api';
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            if (password !== confirmPassword) {
+                showError('Passwords do not match!');
+                return;
+            }
+            
+            const email = document.getElementById('email').value;
+            const formData = {
+                name: document.getElementById('name').value,
+                gst_number: document.getElementById('gst_number').value,
+                pan_number: document.getElementById('pan_number').value,
+                contact_person: document.getElementById('contact_person').value,
+                location: document.getElementById('location').value,
+                email: email,
+                phone: document.getElementById('phone').value,
+                bank_account: document.getElementById('bank_account').value,
+                ifsc_code: document.getElementById('ifsc_code').value,
+                password: password,
+                kyc_docs: {},
+                role: 'COMPANY'
+            };
+            
+            const registerBtn = document.getElementById('registerBtn');
+            
+            try {
+                registerBtn.disabled = true;
+                registerBtn.textContent = 'Registering...';
+                hideMessages();
+                
+                // Create Firebase Authentication user
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Store company data in Firestore
+                await setDoc(doc(db, "companies", user.uid), {
+                    uid: user.uid,
+                    name: formData.name,
+                    gst_number: formData.gst_number,
+                    pan_number: formData.pan_number,
+                    contact_person: formData.contact_person,
+                    location: formData.location,
+                    email: formData.email,
+                    phone: formData.phone,
+                    bank_account: formData.bank_account,
+                    ifsc_code: formData.ifsc_code,
+                    role: 'COMPANY',
+                    kyc_status: 'PENDING',
+                    kyc_docs: {},
+                    created_at: new Date().toISOString()
+                });
+                
+                // Also register with backend API for compatibility
+                const response = await fetch(`${API_BASE}/company/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                console.log('Backend registration response:', data);
+                
+                // Store in localStorage for quick access
+                localStorage.setItem('company_token', data.token || user.accessToken);
+                localStorage.setItem('company_id', user.uid);
+                localStorage.setItem('company_name', formData.name);
+                localStorage.setItem('user_role', 'COMPANY');
+                localStorage.setItem('user_email', email);
+                
+                console.log('Registration successful! Data saved to Firebase and backend.');
+                
+                showSuccess('Registration successful! Redirecting to dashboard...');
+                
+                setTimeout(() => {
+                    window.location.href = 'company_dashboard.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                if (error.code === 'auth/email-already-in-use') {
+                    showError('Email already registered. Please login instead.');
+                } else if (error.code === 'auth/weak-password') {
+                    showError('Password should be at least 6 characters.');
+                } else if (error.code === 'auth/invalid-email') {
+                    showError('Invalid email address.');
+                } else {
+                    showError('Registration error: ' + error.message);
+                }
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Register Company';
+            }
+        });
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        function hideMessages() {
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('success').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

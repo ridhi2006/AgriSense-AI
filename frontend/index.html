@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dimension AI — 3D Video Generator</title>
+    <meta name="description" content="Generate stunning 3D educational videos with AI in 30 seconds" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+      html, body { margin: 0; padding: 0; background: #060612; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div
+      id="google_translate_element"
+      style="display:none; position:fixed; top:64px; right:16px; z-index:9999; background:white; padding:12px; border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,0.15);"
+    ></div>
+    <script type="module" src="/src/main_studio.tsx"></script>
+    <script>
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement(
+      { pageLanguage: 'en' },
+      'google_translate_element'
+    );
+  };
+</script>
+<script type="text/javascript"
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "framer-motion": "^12.33.0",
+    "puppeteer": "^24.37.4"
+  }
+}

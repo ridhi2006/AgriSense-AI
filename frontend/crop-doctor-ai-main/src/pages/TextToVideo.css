@@ -1,0 +1,760 @@
+/* /* ================================================
+   Text to 3D Video Component Styles
+   ================================================ */
+
+.text-to-video-container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------
+   Line Clamp Utility
+   ------------------------------------------------ */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* Standard fallback for non-webkit browsers */
+  line-clamp: 2;
+}
+
+/* ------------------------------------------------
+   Custom Scrollbar — History Grid
+   ------------------------------------------------ */
+.history-grid {
+  scrollbar-width: thin;                        /* Firefox */
+  scrollbar-color: rgba(147, 51, 234, 0.5) rgba(30, 41, 59, 0.5); /* Firefox */
+}
+
+.history-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-grid::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 4px;
+}
+
+.history-grid::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.5);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.history-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.8);
+}
+
+/* ------------------------------------------------
+   Generating Border — Pulse Animation
+   ------------------------------------------------ */
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: rgba(147, 51, 234, 0.3);
+    box-shadow: 0 0 0 0 rgba(147, 51, 234, 0);
+  }
+  50% {
+    border-color: rgba(147, 51, 234, 0.8);
+    box-shadow: 0 0 12px 2px rgba(147, 51, 234, 0.25);
+  }
+}
+
+.generating-border {
+  animation: pulse-border 2s ease-in-out infinite;
+  border: 1px solid rgba(147, 51, 234, 0.3); /* ensure border exists */
+}
+
+/* ------------------------------------------------
+   Shimmer — Loading State
+   ------------------------------------------------ */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    to right,
+    rgba(30, 41, 59, 1)    0%,
+    rgba(147, 51, 234, 0.3) 50%,
+    rgba(30, 41, 59, 1)    100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite; /* linear = smooth sweep */
+} */
+
+
+/* ================================================
+   Text to 3D Video — Complete Styles
+   ================================================ */
+
+/* Root & Background */
+.ttv-root {
+  min-height: 100vh;
+  position: relative;
+  background: #0a0f1e;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.ttv-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ttv-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+}
+
+.ttv-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  top: -100px;
+  left: -100px;
+  animation: blobFloat 12s ease-in-out infinite;
+}
+
+.ttv-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #1d4ed8, transparent 70%);
+  top: 30%;
+  right: -80px;
+  animation: blobFloat 15s ease-in-out infinite reverse;
+}
+
+.ttv-blob-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #db2777, transparent 70%);
+  bottom: 10%;
+  left: 30%;
+  animation: blobFloat 10s ease-in-out infinite 3s;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(20px, -20px) scale(1.05); }
+  66%       { transform: translate(-15px, 15px) scale(0.97); }
+}
+
+/* Content wrapper */
+.ttv-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ------------------------------------------------
+   Header
+   ------------------------------------------------ */
+.ttv-header {
+  margin-bottom: 2.5rem;
+}
+
+.ttv-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #f472b6, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.4rem;
+  line-height: 1.15;
+}
+
+.ttv-subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+
+.ttv-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+}
+
+/* ------------------------------------------------
+   Alerts
+   ------------------------------------------------ */
+.ttv-alert {
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid;
+}
+
+.ttv-alert-error {
+  background: rgba(153, 27, 27, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.ttv-alert-success {
+  background: rgba(6, 78, 59, 0.2);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+/* ------------------------------------------------
+   Main Grid
+   ------------------------------------------------ */
+.ttv-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .ttv-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------
+   Panels
+   ------------------------------------------------ */
+.ttv-panel {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  border-radius: 16px;
+  padding: 1.8rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-height: 420px;
+  transition: border-color 0.3s ease;
+}
+
+.ttv-panel:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.ttv-panel-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 1.4rem;
+}
+
+/* ------------------------------------------------
+   Form Elements
+   ------------------------------------------------ */
+.ttv-field {
+  margin-bottom: 1.2rem;
+}
+
+.ttv-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.ttv-textarea,
+.ttv-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  border-radius: 10px;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.ttv-textarea::placeholder,
+.ttv-input::placeholder {
+  color: #475569;
+}
+
+.ttv-textarea:focus,
+.ttv-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+.ttv-hint {
+  font-size: 0.75rem;
+  color: #475569;
+  margin: 0.35rem 0 0;
+}
+
+.ttv-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ------------------------------------------------
+   Generate Button
+   ------------------------------------------------ */
+.ttv-btn-generate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.02em;
+  margin-top: 0.5rem;
+}
+
+.ttv-btn-generate:hover:not(:disabled) {
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.5);
+}
+
+.ttv-btn-generate:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ttv-btn-generating {
+  background: linear-gradient(135deg, #5b21b6, #9d174d);
+}
+
+/* Spinner */
+.ttv-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.ttv-estimated {
+  text-align: center;
+  color: #fbbf24;
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0;
+}
+
+/* ------------------------------------------------
+   Preview Panel
+   ------------------------------------------------ */
+.ttv-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Prompt chip */
+.ttv-prompt-chip {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.ttv-prompt-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7c3aed;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.ttv-prompt-text {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Video container */
+.ttv-video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* forces proper video box */
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ttv-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* keeps full video visible */
+  display: block;
+}
+
+/* Meta row */
+.ttv-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ttv-meta-chip {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  border-radius: 100px;
+  padding: 0.25rem 0.7rem;
+}
+
+.ttv-download-btn {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ttv-download-btn:hover {
+  background: rgba(124, 58, 237, 0.25);
+  color: #c4b5fd;
+}
+
+/* Empty / Generating states */
+.ttv-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  border: 2px dashed rgba(100, 116, 139, 0.25);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.ttv-empty-state,
+.ttv-generating-state {
+  text-align: center;
+  padding: 2rem;
+}
+
+.ttv-empty-icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.ttv-empty-text {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0 0 0.3rem;
+}
+
+.ttv-empty-sub {
+  color: #475569;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* Pulse ring for generating state */
+.ttv-pulse-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid rgba(124, 58, 237, 0.4);
+  margin: 0 auto 1rem;
+  animation: pulseRing 1.5s ease-in-out infinite;
+  position: relative;
+}
+
+.ttv-pulse-ring::after {
+  content: '⚡';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); border-color: rgba(124, 58, 237, 0.3); }
+  50%       { transform: scale(1.12); border-color: rgba(124, 58, 237, 0.8); }
+}
+
+.ttv-generating-text {
+  color: #a78bfa;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.ttv-generating-sub {
+  color: #64748b;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ------------------------------------------------
+   History Section
+   ------------------------------------------------ */
+.ttv-history-section {
+  margin-top: 1rem;
+}
+
+.ttv-history-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ttv-history-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 100px;
+  padding: 0.15rem 0.65rem;
+}
+
+.ttv-history-empty {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  border-radius: 14px;
+  padding: 2.5rem;
+  text-align: center;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* History grid with scrollbar */
+.ttv-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.5) rgba(15, 23, 42, 0.5);
+}
+
+.ttv-history-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ttv-history-grid::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+}
+
+.ttv-history-grid::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.5);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.ttv-history-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.85);
+}
+
+/* History card */
+.ttv-history-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ttv-history-card:hover {
+  border-color: rgba(124, 58, 237, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.ttv-history-card-active {
+  border-color: rgba(124, 58, 237, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+}
+
+/* Thumbnail */
+.ttv-history-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.ttv-history-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ttv-history-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.8rem;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 1;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.ttv-history-thumb:hover .ttv-history-play-overlay {
+  opacity: 0;
+}
+
+/* Card info */
+.ttv-history-info {
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ttv-history-prompt {
+  flex: 1;
+  font-size: 0.83rem;
+  color: #94a3b8;
+  margin: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+}
+
+.ttv-history-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.ttv-history-select-btn {
+  font-size: 0.75rem;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ttv-history-select-btn:hover {
+  background: rgba(124, 58, 237, 0.25);
+}
+
+.ttv-history-delete-btn {
+  font-size: 0.85rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  line-height: 1;
+}
+
+.ttv-history-delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+/* ------------------------------------------------
+   Utility animations (kept for compatibility)
+   ------------------------------------------------ */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 2;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+  }
+  50% {
+    border-color: rgba(124, 58, 237, 0.8);
+    box-shadow: 0 0 12px 2px rgba(124, 58, 237, 0.25);
+  }
+}
+
+.generating-border {
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 1)     0%,
+    rgba(124, 58, 237, 0.3) 50%,
+    rgba(15, 23, 42, 1)     100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}

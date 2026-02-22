@@ -1,0 +1,134 @@
+/* AdminDashboard - Matching Company Dashboard Style */
+
+.company-dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  padding: 2rem;
+  border-radius: 0;
+}
+
+/* Typography */
+.company-dashboard h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.company-dashboard h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+
+.company-dashboard p {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+/* Button Styles */
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages & Alerts */
+.company-dashboard > div:has(> .alert-message) {
+  margin-bottom: 1.5rem;
+}
+
+.alert-message {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  animation: slideInDown 0.3s ease;
+}
+
+/* Loading State */
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #9ca3af;
+}
+
+.loading-state div:first-child {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Card Animations */
+.motion-div-card {
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Responsive Grid */
+@media (max-width: 1024px) {
+  .company-dashboard {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .company-dashboard {
+    padding: 1rem;
+  }
+
+  .company-dashboard h1 {
+    font-size: 1.875rem;
+  }
+
+  .company-dashboard h2 {
+    font-size: 1.5rem;
+  }
+}
